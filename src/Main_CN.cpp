@@ -255,6 +255,7 @@ static int g_keyGodBike = VK_F11;
 static int g_keyRigAllCarBombs = VK_F10;
 static int g_keyMissionSelect = VK_F12;
 static int g_keyInfoPanel = VK_OEM_4;
+static int g_keyMap = VK_OEM_6;
 static int g_keyQuicksave = VK_F5;
 static int g_keyOnMission = VK_F6;
 static int g_keyRampageTimerIncrease = VK_PRIOR;
@@ -480,6 +481,7 @@ static void LoadConfig() {
         WritePrivateProfileStringA("Keys", "MissionSelect", "F12", g_iniPath);
 
         WritePrivateProfileStringA("Keys", "InfoPanel", "[", g_iniPath);
+        WritePrivateProfileStringA("Keys", "Map", "]", g_iniPath);
         WritePrivateProfileStringA("Keys", "Quicksave", "F5", g_iniPath);
         WritePrivateProfileStringA("Keys", "OnMission", "F6", g_iniPath);
         WritePrivateProfileStringA("Keys", "RampageTimerIncrease", "PGUP", g_iniPath);
@@ -532,6 +534,7 @@ static void LoadConfig() {
     g_keyRigAllCarBombs = ReadKey("Keys", "RigAllCarBombs", "F10", VK_F10);
     g_keyMissionSelect = ReadKey("Keys", "MissionSelect", "F12", VK_F12);
     g_keyInfoPanel = ReadKey("Keys", "InfoPanel", "[", VK_OEM_4);
+    g_keyMap = ReadKey("Keys", "Map", "]", VK_OEM_6);
     g_keyQuicksave = ReadKey("Keys", "Quicksave", "F5", VK_F5);
     g_keyOnMission = ReadKey("Keys", "OnMission", "F6", VK_F6);
     g_keyRampageTimerIncrease = ReadKey("Keys", "RampageTimerIncrease", "PGUP", VK_PRIOR);
@@ -3856,7 +3859,7 @@ static void OnProcessScripts() {
         const bool omDown = (GetAsyncKeyState(g_keyOnMission) & 0x8000) != 0;
 
         static bool mapKeyWasDown = false;
-        const bool mapKeyDown = (GetAsyncKeyState(VK_OEM_6) & 0x8000) != 0;
+        const bool mapKeyDown = (GetAsyncKeyState(g_keyMap) & 0x8000) != 0;
         if (mapKeyDown && !mapKeyWasDown)
             ToggleMapWindow();
         mapKeyWasDown = mapKeyDown;

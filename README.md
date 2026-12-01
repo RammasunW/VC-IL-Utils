@@ -40,6 +40,8 @@ and [IME / RC vehicles](IME_RC.md).
 Map and teleport reference:
 [GTA Vice City Interactive Map by denizariyan](https://github.com/denizariyan/GTA-Vice-City-Interactive-Map).
 The map bitmap is embedded in both EN/CN ASIs.
+The map key is configurable with `Map=]` under `[Keys]` in `ILUtilsKeys.ini`.
+For example, use `Map=F3` to open the map with F3. Missing entries default to `]`.
 
 The sections below describe the earlier implementation in `src/Main.cpp` and
 `reference/plugin-sdk/`; use the controls above for the qiancheng EN/CN builds.
