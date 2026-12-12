@@ -1,0 +1,20 @@
+# Prompt for the next AI tool
+
+Continue my native PC GTA Vice City TAS project on Windows. Open `C:\Users\XYZ\Documents\ChatGPT\revc\tas` and read `HANDOFF.md` first, then follow the relevant sections of `README.md`. If I gave you a source ZIP, the same files are under its `tas` folder. Use the absolute paths below for the recordings and runtime on this PC.
+
+- TAS source `C:\Users\XYZ\Documents\ChatGPT\revc\tas`
+- Active launcher and recordings `E:\GTAStuff\ViceCity-TAS-JP-Asset-Restore-Test`
+- Retail JP game `E:\GTAVCjpcopy\gta-vc.exe`
+- Separately installed savestate provider `E:\GTA Vice City Savestates`
+- Diagnostic logs and helper scripts `C:\Users\XYZ\Documents\ChatGPT\revc\tas\build\timeline-qa`
+- Latest observed export `E:\GTAStuff\ViceCity-TAS-JP-Asset-Restore-Test\build\jp-a3b5c7aeb3ed40deb45555814798bdb8\movie.vctas` (63,828 frames). Scan the active `build` folder for any newer exports before picking a take.
+
+Keep the original **Capcom 2004 Japanese x86 retail executable** as the runtime. reVC is a reference. The current route is **NoSSU**. Love Juice and INTL support can wait. Keep the original inputs, timestamps, hashes and snapshots intact. Keep any repair on a separate take or in a separate test build. Preserve retail simulation and RNG. Verification must use the recorded inputs and normal retail behavior, with no arbitrary seeds, forced spawns, or edits to live world state to force a match. Restoring exact bytes captured in a known clean snapshot is a checkpoint repair and must be documented separately from verification.
+
+**First priority is the savestate loader.** We confirmed that graphics pointer remapping can overwrite unrelated numeric data. Checkpoint 59,515 stores the PCJ600 first-gear upshift threshold `0x3DDCA630` at JP address `0x00976228`. The snapshot also uses those bits as an old graphics object address. A fresh disk load rewrote the threshold before any movie frames ran, even though the controller reported the retake ready. In the Cop Land bridge crash, the transmission shifted between first and second gear until JP code at `0x005B2D1B` ran out of stack space. Windows hit a second fault in `gdi32full.dll` while opening the error dialog. Checkpoint 57,718 loaded directly with the correct word in memory. It is the last tested restart point for this particular corruption. The newest export carried on farther in one session, and its later checkpoints and cross-process behavior still need verification.
+
+Reproduce with the recorded settings and a copy of the case files described in `HANDOFF.md`. Verify the live handling value immediately after loading, before any simulation frame. Then inspect the provider's graphics remap code and design a fix that limits rewrites to actual graphics-reference fields. Check the provider's license or ask me before involving the author. We found no explicit license. If permission is unclear, keep the work in the independent TAS adapter or a separate replacement implementation and use the documented provider boundary. A narrow interim repair can preserve verified numeric fields from the same snapshot before the next game update. It cannot make older snapshots with corrupt bytes trustworthy by itself.
+
+For regression checks, compare same-process and cross-process disk restores, check the same snapshot survives multiple load/save cycles, and demonstrate that a formerly failing frame loads with intact bytes. Then replay Bar Brawl through `PROTEC2` offset 1383 and test Cop Land through the bridge using recorded input where its prefix still verifies. Record the exact first mismatch and where it occurred. Keep the newer movie and earlier checkpoints available, including retail replay clips and movie-bound indexes. Avoid copying every checkpoint to C: or deleting unrelated runs.
+
+I can do the in-game test passes when needed. Give me one complete input sequence before I focus the game, since tabbing out pauses it. Inspect the controller and provider logs yourself afterward. Keep a short change log with paths, build commands, results, and remaining limits so I can verify and continue the run.
